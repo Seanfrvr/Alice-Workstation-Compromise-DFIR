@@ -8,7 +8,7 @@ Document the forensic workstation, case workspace, evidence preservation process
 
 | Component | Configuration |
 |---|---|
-| Host system | MacBook Pro Retina, Late 2013 |
+| Host system | MacBook Pro |
 | Host memory | 8 GB RAM |
 | Host operating system | macOS 11.7.11 |
 | Virtualisation platform | Oracle VirtualBox 6.1.46 |
