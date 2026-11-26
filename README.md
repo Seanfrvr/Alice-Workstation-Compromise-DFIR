@@ -94,6 +94,12 @@ The final report will distinguish confirmed findings from assumptions and unreso
 
 ## Disclaimer
 
-This repository documents a Digital Forensics and Incident Response investigation conducted in a controlled environment. It demonstrates the application of forensic methodologies, evidence analysis, incident reconstruction and technical reporting.
+This repository documents a Digital Forensics and Incident Response investigation conducted in a controlled environment. It presents the investigative methodology, technical analysis, findings, incident reconstruction and reporting developed throughout the investigation.
 
-The repository is intended for educational and professional portfolio purposes. Any third party materials remain subject to their respective ownership and usage terms.
+The repository is intended for educational and professional portfolio purposes. The underlying case scenario and evidence materials remain subject to their respective owners' usage and distribution terms. Original case files and proprietary training materials are not redistributed through this repository.
+
+## Acknowledgement
+
+The case scenario and evidence materials used in this investigation were provided by Blue Cape Security as part of its DFIR training programme.
+
+The investigation activities, technical analysis, findings, documentation and reporting presented here reflect my work.
