@@ -1,10 +1,10 @@
 # Alice Workstation Compromise: DFIR Investigation
 
-A structured Digital Forensics and Incident Response investigation of a simulated enterprise workstation compromise from the Blue Cape Security DFIR Foundations and Techniques course.
+A structured Digital Forensics and Incident Response investigation of a simulated enterprise workstation compromise.
 
-The investigation follows one incident across network traffic, SIEM records, endpoint evidence, memory, disk artefacts and timeline reconstruction. Each section will document the investigative process, relevant findings and supporting screenshots.
+The investigation follows one incident across network traffic, SIEM records, endpoint evidence, memory, disk artefacts and timeline reconstruction. Each section documents the investigative process, relevant findings and supporting screenshots.
 
-> **Case context:** This is a simulated training scenario. The investigation is limited to the evidence and environment provided for the course. No real organisation or user is being investigated.
+> **Case context:** This is a simulated scenario. The investigation is limited to the evidence and environment provided for the case. No real organisation or user is being investigated.
 
 ## Case overview
 
@@ -44,7 +44,7 @@ Other infrastructure addresses may appear in the evidence and will be documented
 
 ## Evidence sources
 
-The course scenario provides or references the following evidence sources:
+The investigation uses the following evidence sources:
 
 - Network packet capture (PCAP)
 - Splunk event data and Windows event log export
@@ -54,11 +54,11 @@ The course scenario provides or references the following evidence sources:
 
 Evidence will be examined using working copies. Original evidence will be preserved separately, and hashes will be recorded where appropriate.
 
-**Evidence handling:** Raw course evidence, memory images, pagefiles, disk images, packet captures and sensitive exports will not be committed to this repository. Screenshots and extracted artefacts will be reviewed and sanitised before documentation.
+**Evidence handling:** Original evidence files, memory images, pagefiles, disk images, packet captures and sensitive exports will not be committed to this repository. Screenshots and extracted artefacts will be reviewed and sanitised before documentation.
 
 ## Investigation workflow
 
-The repository follows the investigation sequence used in the course.
+The repository is organised into the following investigation stages.
 
 | Stage | Focus | Status |
 |---|---|---|
@@ -96,10 +96,8 @@ The final report will distinguish confirmed findings from assumptions and unreso
 
 This repository documents a Digital Forensics and Incident Response investigation conducted in a controlled environment. It presents the investigative methodology, technical analysis, findings, incident reconstruction and reporting developed throughout the investigation.
 
-The repository is intended for educational and professional portfolio purposes. The underlying case scenario and evidence materials remain subject to their respective owners' usage and distribution terms. Original case files and proprietary training materials are not redistributed through this repository.
+The repository is intended for educational and professional portfolio purposes. The underlying case scenario and evidence materials remain subject to their respective owners' usage and distribution terms. Original case files and proprietary materials are not redistributed through this repository.
 
 ## Acknowledgement
 
-The case scenario and evidence materials used in this investigation were provided by Blue Cape Security as part of its DFIR training programme.
-
-The investigation activities, technical analysis, findings, documentation and reporting presented here reflect my work.
+The case scenario and evidence materials used in this investigation were provided by Blue Cape Security, LLC.
