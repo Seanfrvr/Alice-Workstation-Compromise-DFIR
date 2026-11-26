@@ -94,4 +94,6 @@ The final report will distinguish confirmed findings from assumptions and unreso
 
 ## Disclaimer
 
-This repository documents an educational DFIR exercise based on a simulated case supplied through Blue Cape Security training. Course materials and evidence remain subject to the course provider's terms. This repository is not intended to redistribute proprietary course content or original evidence.
+This repository documents a Digital Forensics and Incident Response investigation conducted in a controlled environment. It demonstrates the application of forensic methodologies, evidence analysis, incident reconstruction and technical reporting.
+
+The repository is intended for educational and professional portfolio purposes. Any third party materials remain subject to their respective ownership and usage terms.
