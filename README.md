@@ -63,8 +63,8 @@ The repository is organised into the following investigation stages.
 | Stage | Focus | Status |
 |---|---|---|
 | [Case overview](00-case-overview/) | Scenario, scope and objectives | In progress |
-| [Environment setup](01-environment-setup/) | DFIR workstation and case workspace | Not started |
-| [PCAP analysis](02-pcap-analysis/) | Network traffic and suspicious communications | Not started |
+| [Environment setup](01-environment-setup/) | DFIR workstation and case workspace | Complete |
+| [PCAP analysis](02-pcap-analysis/) | Network traffic and suspicious communications | Next |
 | [SIEM investigation](03-siem-investigation/) | Splunk events and host activity | Not started |
 | [Endpoint investigation](04-endpoint-investigation/) | EDR and Velociraptor evidence | Not started |
 | [Evidence collection](05-evidence-collection/) | Collection process, integrity and handling | Not started |
