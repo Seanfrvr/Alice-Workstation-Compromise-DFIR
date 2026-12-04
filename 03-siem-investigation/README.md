@@ -6,6 +6,8 @@ Examine the Splunk export and Windows event records for activity associated with
 
 ## Data Source and Scope
 
+![Initial Splunk data overview](screenshots/01-initial%20Data%20Overview.png)
+
 The Splunk dataset was imported into the `main` index with host set to `CLIENT2`.
 
 Initial overview:
@@ -35,6 +37,8 @@ The result contained 3,946 events. The largest source was `Microsoft-Windows-Sys
 
 ### 2. Search for the suspicious domain
 
+![Initial compromise search](screenshots/02-Initial%20Compromise%20Search.png)
+
 The domain search returned five matching events:
 
 ```spl
@@ -45,6 +49,8 @@ index="main" host="CLIENT2" *w1ndowsupdate.com*
 The returned event data included a DNS query for `w1ndowsupdate.com` from user `BCS\\alice`. One displayed result contained the resolved address `3.140.33.120`. This supports the DNS relationship between CLIENT2 and the suspicious domain. The PCAP investigation provides the corresponding network-level context.
 
 ### 3. Suspicious HTA download
+
+![HTA file creation event](screenshots/05-file%20creation.png)
 
 A search for the downloaded HTA returned six matching events:
 
@@ -62,6 +68,8 @@ The event's `CreationUtcTime` was `2024-08-30 22:56:20.324`. The recorded proces
 
 ### 4. Mark-of-the-Web evidence
 
+![File stream creation event](screenshots/03-file%20stream%20creation.png)
+
 A Sysmon Event ID 15 (File Stream Create) recorded the creation of the alternate data stream:
 
 ```text
@@ -78,6 +86,12 @@ This is Mark-of-the-Web evidence associated with a file obtained from an Interne
 
 ### 5. PowerShell process creation
 
+![Malicious file analysis](screenshots/04-Malicious%20File%20Analysis.png)
+
+![PowerShell process creation event](screenshots/06-process%20creation.png)
+
+![Encoded PowerShell command](screenshots/08-%20encoded%20command.png)
+
 A Sysmon Event ID 1 (Process Create) recorded Windows PowerShell starting at `2024-08-30 22:57:56.351 UTC`.
 
 The process details showed:
@@ -91,6 +105,8 @@ The process details showed:
 The `-enc` argument indicates that the command supplied to PowerShell was encoded. The process event links this execution to the suspicious activity investigated in the case. The encoded command should be decoded and assessed alongside the HTA and PCAP findings.
 
 ### 6. Process relationship review
+
+![Process and child process activity using GUID](screenshots/07-process%20and%20child%20process%20activity%20using%20GUID.png)
 
 The following search was used to find events associated with the PowerShell process GUID and its parent/child relationships:
 
@@ -113,6 +129,10 @@ The recorded parent image was Windows PowerShell. This event documents a schedul
 
 ### 7. PowerShell temporary script file
 
+![PowerShell script analysis](screenshots/09-analysis%20.png)
+
+![PowerShell persistence analysis](screenshots/10-ps1%20persistence.png)
+
 A Sysmon Event ID 11 recorded PowerShell creating a temporary script file:
 
 ```text
@@ -122,6 +142,12 @@ C:\Users\alice\AppData\Local\Temp\__PSScriptPolicyTest_yderbw3n.5h0.ps1
 The event timestamp was `2024-08-30 22:57:57.759 UTC`, and the event associated the file creation with PowerShell process ID `6128`. The filename is consistent with a PowerShell script policy test artefact. This event should be considered in context with the encoded PowerShell execution, rather than treated as persistence on its own.
 
 ### 8. Command-line frequency and suspicious commands
+
+![Command-line frequency analysis](screenshots/11-Frequency%20analysis%20of%20command%20lines.png)
+
+![Command-line analysis page 2](screenshots/12-analysis%20of%20command%20linesp2.png)
+
+![Command-line analysis page 3](screenshots/13-analysis%20of%20command%20line%20p3.png)
 
 The command-line frequency search was:
 
