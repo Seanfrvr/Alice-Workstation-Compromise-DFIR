@@ -64,7 +64,7 @@ Evidence is examined using working copies where possible. Original supplied mate
 | [PCAP analysis](02-pcap-analysis/) | Network traffic and suspicious communications | Complete |
 | [SIEM investigation](03-siem-investigation/) | Splunk events and host activity | Complete |
 | [Endpoint investigation](04-endpoint-investigation/) | Windows endpoint artefacts and execution activity | In progress |
-| [Evidence collection](05-evidence-collection/) | Evidence handling, collection methods and integrity | In progress |
+| [Evidence collection](05-evidence-collection/) | Evidence handling, collection methods and integrity | Complete |
 | [Memory forensics](06-memory-forensics/) | Memory image and pagefile analysis | Not started |
 | [Disk forensics](07-disk-forensics/) | Filesystem and disk artefact analysis | Not started |
 | [Timeline analysis](08-timeline-analysis/) | Correlation and event reconstruction | Not started |
