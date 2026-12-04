@@ -42,13 +42,34 @@ The PCAP working copy was also checked against its source copy. Hash values shou
 
 A complete evidence manifest, including source path, working-copy path, file size, hash and verification result for every item, remains to be consolidated.
 
+## Collection strategy
+
+Collection scope should be driven by the investigative question and the evidence required to answer it. For this case, relevant Windows sources include:
+
+- **NTFS metadata:** The Master File Table (`$MFT`) can provide file records, paths and timestamp information for filesystem analysis.
+- **Windows Registry:** Machine and user hives can contain configuration, execution and persistence artefacts.
+- **Windows Event Logs:** Security, System, PowerShell, Sysmon and Task Scheduler logs can help establish system and user activity.
+- **Amcache:** Where available, this artefact can provide additional information relevant to application execution and inventory.
+
+Targeted collection of relevant artefacts can reduce acquisition time and data volume compared with collecting an entire disk. Full disk imaging remains useful when a complete bit-for-bit acquisition is required, but it has different storage, time and acquisition requirements. The appropriate approach depends on the investigation, system state and evidence preservation requirements.
+
+## Collection tooling
+
+Velociraptor supports centrally managed collection from connected endpoints through its agent and artifact framework. It can also be used to prepare standalone offline collectors for systems that cannot be reached over the network.
+
+KAPE (Kroll Artifact Parser and Extractor) is used to collect and process selected Windows forensic artefacts. It can be incorporated into a collection workflow managed through Velociraptor. This provides a way to gather defined artefact sets from remote systems and consolidate the resulting collection for later examination.
+
+Live collection is useful during incident response when systems are running and reachable. Offline collection provides an alternative when network access is unavailable or unsuitable. In either case, collection scope, output size, timestamps, hashes and handling of the resulting data need to be recorded.
+
+These are collection capabilities relevant to the case methodology. They are not presented as completed acquisition steps in this investigation unless supported by recorded results.
+
 ## Collection approach and limitations
 
 The endpoint data examined in this case was supplied as a triage archive. It was not acquired by running a live collection against CLIENT2 during this investigation.
 
 Velociraptor was configured in the analysis environment and a remapped client connected to the local server. However, the mapped filesystem did not expose the expected directory contents, and a successful artifact collection from that client was not established.
 
-Live agent collection, offline collector generation and KAPE-based collection are relevant Windows forensic collection approaches, but they are not recorded here as completed actions because they were not performed as part of the evidence preparation documented above.
+A KAPE collection, Velociraptor live hunt and standalone offline collector were not executed as part of the evidence preparation documented above. The supplied triage archive remains the source of the endpoint artefacts examined so far.
 
 ## Evidence preservation
 
