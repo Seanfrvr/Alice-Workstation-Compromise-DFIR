@@ -100,4 +100,4 @@ The repository is intended for educational and professional portfolio purposes. 
 
 ## Acknowledgement
 
-The case scenario and evidence materials used in this investigation were provided by Blue Cape Security, LLC.
+The case scenario and evidence materials used in this investigation were provided by [Blue Cape Security](https://bluecapesecurity.com/). Special thanks to their team for making the learning resources and practical investigation scenario available.
