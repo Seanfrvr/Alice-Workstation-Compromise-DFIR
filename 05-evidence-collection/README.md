@@ -1,51 +1,80 @@
 # Evidence Collection
 
-## Evidence received
+## Objective
 
-The case was supplied with five evidence files. I stored the originals in `~/DFIR/Case_Files/Original_Evidence` and used separate working directories for extraction and analysis.
+This stage covers the evidence collection methods demonstrated in Blue Cape Security Lab 5.4. The walkthrough focuses on choosing the right collection method for an investigation and using Velociraptor with KAPE to gather Windows forensic artefacts from connected or offline endpoints.
 
-| File | Size | Use in the investigation |
-|---|---:|---|
-| `Triage.7z` | 37.3 MB | Windows endpoint artefacts |
-| `Splunk_logs_export.csv` | 9.8 MB | SIEM and host event review |
-| `traffic.pcapng` | 55.9 MB | Network traffic analysis |
-| `memdump.mem` | 2.0 GB | Memory forensics |
-| `pagefile.sys` | 1.4 GB | Supporting memory analysis |
+## Collection Strategy
 
-## Preparing the triage data
+The instructor compared targeted artefact collection with full disk and memory acquisition.
 
-I tested the supplied `Triage.7z` archive with 7 Zip before extracting it. The integrity test completed successfully. I extracted the contents to a separate working directory and used that copy for endpoint examination.
+Targeted collection gathers selected forensic sources that are relevant to the investigation. Examples include:
 
-The extracted collection contains the Windows Master File Table (`$MFT`), registry hives, scheduled task definitions and Windows Event Logs. The original archive was left in the evidence directory.
+- NTFS Master File Table (`$MFT`)
+- Windows Registry hives and keys
+- Windows Event Logs
+- Amcache
+- Other selected Windows artefacts
 
-## Integrity checks
+This approach can reduce the amount of data transferred and gives the investigator relevant material for specific questions. The instructor noted that even a targeted collection from one endpoint can reach approximately 500 MB, which makes selecting the required artefacts important when collecting from multiple systems.
 
-I generated a SHA256 manifest for the five original evidence files and verified it with `sha256sum -c`. All five files returned `OK`.
+A full disk image is more appropriate when a complete acquisition is required for deeper forensic examination. It requires more storage and time than a targeted collection.
 
-I also compared two files copied for closer examination with their extracted source files. The SOFTWARE registry hive and the `Updater` scheduled task returned matching SHA256 hashes. This confirms that those analysis copies were identical to the files they came from.
+## Live Collection with Velociraptor and KAPE
 
-The hash manifests are kept locally in `Case_Files/Hashes`. They are not published with the case evidence.
+The first method demonstrated was live remote collection through Velociraptor.
 
-## Collection considerations
+A Velociraptor agent connects to the server, allowing an administrator to run a hunt or collection against the endpoint. The instructor demonstrated using KAPE through Velociraptor to collect selected Windows artefacts.
 
-The supplied triage archive provided the endpoint artefacts for this investigation. The main sources of interest are the MFT, registry hives, Windows Event Logs and scheduled task definitions. These can help establish file activity, application execution, persistence and system events.
+The collection can use the `BasicCollection` target or a customised set of artefacts, depending on the investigation requirements.
 
-Targeted collection is useful when the investigation has specific questions and does not require a full disk image. A full disk image may be appropriate when a complete acquisition is needed, but it requires more storage and time.
+After the collection runs, the analyst can review information such as the number of files collected, the amount of data returned and the collection logs in the Velociraptor notebook. The resulting archive can then be staged and downloaded from the server.
 
-Velociraptor can be used to collect artefacts from connected endpoints and to prepare offline collectors. KAPE can gather selected Windows artefacts for later examination. These tools are relevant to the collection approach, but describing their capabilities does not mean they were used to acquire this case evidence.
+When extracted, the collection contains an `uploads/ntfs` directory structure that mirrors the target system's drive. This allows the collected artefacts to be examined locally with forensic tools.
 
-## What I attempted
+## Offline Collector
 
-I configured Velociraptor in the analysis environment and connected a remapped client to the local server. The client appeared in the interface, but the mapped filesystem did not expose the expected directory contents. I could not confirm a successful artifact collection.
+The second method was an offline collector for endpoints that cannot connect to the Velociraptor server.
 
-The endpoint evidence examined so far therefore comes from the supplied triage archive. I did not perform a live collection from CLIENT2, run a KAPE collection or execute a standalone offline collector.
+The instructor demonstrated using a server artefact in Velociraptor to build a standalone Windows executable collector. KAPE and selected artefact targets can be packaged into the collector.
 
-## Handling notes
+The executable can be run directly on the endpoint. Its output can be saved locally as a collection archive or configured for upload when connectivity is available. The resulting package can then be brought back into Velociraptor for review.
 
-The supplied originals remain separate from the extracted data and analysis copies. The archive passed its integrity test, all five original files passed SHA256 verification, and the two copies checked during endpoint analysis matched their extracted sources.
+This approach is useful when an endpoint is offline, unreachable or unable to maintain a live connection to the Velociraptor server.
 
-Original archives, memory images, pagefiles, packet captures and raw evidence exports are not included in this repository. The repository contains investigation notes and sanitised supporting material only.
+## Choosing a Collection Method
 
-## Status
+The collection method depends on the state of the endpoint and the investigation objective.
 
-Evidence inventory, archive testing, extraction and the integrity checks described above are complete. This records the handling of the evidence supplied for the case. It does not mean that every possible artefact has been collected or that the endpoint investigation itself is complete.
+| Method | When it is useful |
+|---|---|
+| Targeted live collection | The endpoint is online and selected artefacts are required |
+| KAPE collection through Velociraptor | A repeatable set of Windows artefacts needs to be gathered from one or more connected endpoints |
+| Offline collector | The endpoint cannot connect to the Velociraptor server |
+| Full disk acquisition | A complete copy of the storage device is required for deeper examination |
+
+The instructor recommended targeted collection for efficient triage and broader investigations, while reserving full disk acquisition for cases where a complete forensic image is needed.
+
+## Relevance to This Investigation
+
+The endpoint evidence supplied for this case includes the MFT, registry hives, scheduled task definitions and Windows Event Logs. These artefacts support the investigation of file activity, persistence and execution.
+
+The findings from the endpoint investigation also show why these sources matter. The MFT can help locate suspicious files, scheduled task definitions can reveal automatic execution, registry data can expose stored command content and the USN Journal can provide a record of file system changes.
+
+The instructor's collection demonstration explains how these artefacts can be gathered in a structured way for later analysis. Lab 5.4 is a collection workflow demonstration and does not introduce additional compromise indicators or new case specific findings.
+
+## Evidence Handling
+
+The supplied case evidence was kept in an original evidence directory, with separate working copies used for extraction and analysis. The original triage archive was tested before extraction, and SHA256 checks were used to verify the supplied evidence and selected analysis copies.
+
+The collection methods described in this section are based on the instructor's Velociraptor and KAPE demonstration. A new live KAPE collection or standalone offline collector was not run against CLIENT2 as part of this case work.
+
+## Assessment
+
+Targeted collection through Velociraptor and KAPE provides a practical way to gather relevant Windows artefacts without immediately acquiring an entire disk. The offline collector provides an alternative when a live connection is not possible.
+
+The collection approach should be selected according to the endpoint's availability, the evidence required and the scope of the investigation. The supplied triage archive provides the endpoint artefacts used in this case, while the walkthrough demonstrates additional ways those artefacts can be collected in an operational investigation.
+
+## Reference
+
+Blue Cape Security, Lab 5.4 Data Collection Techniques with Velociraptor.
