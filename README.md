@@ -2,7 +2,7 @@
 
 A structured Digital Forensics and Incident Response investigation of a simulated enterprise workstation compromise.
 
-The investigation follows one incident across network traffic, SIEM records, endpoint evidence, memory, disk artefacts and timeline reconstruction. Each section documents the investigative process, relevant findings and supporting screenshots.
+The investigation follows one incident across network traffic, SIEM records, endpoint artefacts, memory, disk evidence and timeline reconstruction. Each stage records the examination performed, relevant findings, supporting evidence and any limitations.
 
 > **Case context:** This is a simulated scenario. The investigation is limited to the evidence and environment provided for the case. No real organisation or user is being investigated.
 
@@ -20,7 +20,7 @@ The Security Operations Centre detected that user Alice downloaded a suspicious 
 | User | alice |
 | Suspicious resource | `hxxp://w1ndowsupdate[.]com:8000/update.exe.hta` |
 
-The investigation aims to establish what the file did, whether the workstation was compromised, what indicators of compromise can be identified, what activity occurred on the endpoint, and whether evidence of data exfiltration exists.
+The investigation aims to establish what the file did, whether the workstation was compromised, which indicators of compromise can be identified, what activity occurred on the endpoint, and whether evidence of data exfiltration exists.
 
 ## Investigation objectives
 
@@ -44,21 +44,18 @@ Other infrastructure addresses may appear in the evidence and will be documented
 
 ## Evidence sources
 
-The investigation uses the following evidence sources:
+The case materials include:
 
 - Network packet capture (PCAP)
 - Splunk event data and Windows event log export
-- Endpoint investigation and collection results
+- Windows endpoint triage collection
 - Memory image and `pagefile.sys`
-- Disk triage collection
 
-Evidence will be examined using working copies. Original evidence will be preserved separately, and hashes will be recorded where appropriate.
+Evidence is examined using working copies where possible. Original supplied materials are kept separate from analysis copies. Hashes are recorded when calculated and verified.
 
-**Evidence handling:** Original evidence files, memory images, pagefiles, disk images, packet captures and sensitive exports will not be committed to this repository. Screenshots and extracted artefacts will be reviewed and sanitised before documentation.
+**Evidence handling:** Original evidence files, memory images, pagefiles, disk images, packet captures and sensitive exports are not committed to this repository. Only sanitised screenshots, relevant extracted findings and investigation notes are published.
 
 ## Investigation workflow
-
-The repository is organised into the following investigation stages.
 
 | Stage | Focus | Status |
 |---|---|---|
@@ -66,31 +63,24 @@ The repository is organised into the following investigation stages.
 | [Environment setup](01-environment-setup/) | DFIR workstation and case workspace | Complete |
 | [PCAP analysis](02-pcap-analysis/) | Network traffic and suspicious communications | Complete |
 | [SIEM investigation](03-siem-investigation/) | Splunk events and host activity | Complete |
-| [Endpoint investigation](04-endpoint-investigation/) | Endpoint artefacts and Velociraptor methodology | In progress |
-| [Evidence collection](05-evidence-collection/) | Collection process, integrity and handling | Not started |
+| [Endpoint investigation](04-endpoint-investigation/) | Windows endpoint artefacts and execution activity | In progress |
+| [Evidence collection](05-evidence-collection/) | Evidence handling, collection methods and integrity | In progress |
 | [Memory forensics](06-memory-forensics/) | Memory image and pagefile analysis | Not started |
 | [Disk forensics](07-disk-forensics/) | Filesystem and disk artefact analysis | Not started |
 | [Timeline analysis](08-timeline-analysis/) | Correlation and event reconstruction | Not started |
 | [Final report](09-final-report/) | Findings, impact and conclusions | Not started |
 
-Stages will be updated as the investigation is completed. No findings or conclusions are assumed in advance.
+Stages are updated as work is completed. A technique discussed during the investigation is not treated as a completed action unless it was actually performed and its result assessed.
 
 ## Tools
 
-Tools will be recorded as they are used during the investigation. The documentation will identify the purpose of each tool and the relevant commands or analysis techniques.
+Tools are documented in the relevant investigation stages alongside their purpose and the analysis performed.
 
 ## Reporting approach
 
-Each investigation stage will record:
+Each stage records the evidence examined, investigative method, relevant observations, findings and limitations. Screenshots are included where they add value, but conclusions are based on the underlying evidence rather than the presence of screenshots.
 
-- Objective and investigative questions
-- Evidence examined
-- Tools and methods used
-- Relevant commands or queries
-- Observations and supporting screenshots
-- Findings, limitations and follow-up questions
-
-The final report will distinguish confirmed findings from assumptions and unresolved questions. Conclusions will be supported by the evidence collected during the case.
+The final report will distinguish confirmed findings from assumptions and unresolved questions. Conclusions will be supported by evidence collected and examined during the case.
 
 ## Disclaimer
 
@@ -100,4 +90,4 @@ The repository is intended for educational and professional portfolio purposes. 
 
 ## Acknowledgement
 
-The case scenario and evidence materials used in this investigation were provided by [Blue Cape Security](https://bluecapesecurity.com/). Special thanks to their team for making the learning resources and practical investigation scenario available.
+The case scenario and evidence materials used in this investigation were provided by [Blue Cape Security](https://bluecapesecurity.com/). Thanks to their team for making the learning resources and practical investigation scenario available.
