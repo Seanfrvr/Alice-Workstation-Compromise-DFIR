@@ -163,9 +163,11 @@ The recovered command content also referenced listener configuration associated 
 
 These artefacts indicate an attempt to configure registry-based persistence and retain listener configuration. The strings establish the presence of persistence-related command content in memory, but do not independently confirm the final state of the registry hive.
 
+This Run-key artefact is distinct from the `Updater` scheduled task creation command identified in the SIEM investigation. Although both use the name `Updater`, they represent different persistence mechanisms: a current-user registry Run value and a scheduled task configured through `schtasks.exe`. The available evidence does not establish whether both mechanisms were successfully configured or whether they originated from the same execution chain. The Firefox `updater.exe` process identified during process analysis is a separate browser component.
+
 ![Registry persistence-related command strings](screenshots/08-Persistence%20Mechanism.png)
 
-#### Network Indicators and C2 Communication
+#### Network Indicators and Suspected C2 Communication
 
 Memory string analysis recovered network request artefacts containing the following information:
 
@@ -181,7 +183,7 @@ Memory string analysis recovered network request artefacts containing the follow
 
 The recovered HTTP request data included session cookie information and a browser-style user-agent string.
 
-The destination hostname follows an AWS EC2 hostname format. Together with the HTTP request path and listener-related configuration recovered elsewhere in memory, these artefacts provide evidence of suspicious external command-and-control-related activity.
+The destination hostname follows an AWS EC2 hostname format. Together with the HTTP request path and listener-related configuration recovered elsewhere in memory, these artefacts are consistent with suspicious external command-and-control-related activity.
 
 These indicators were recovered from residual memory strings rather than an established connection attributed to a process by `windows.netscan`.
 
@@ -194,7 +196,7 @@ These indicators were recovered from residual memory strings rather than an esta
 | Encoded PowerShell execution | Hidden PowerShell command with `-enc` argument | Evidence of concealed command execution |
 | Registry persistence configuration | `Updater` value under the current user's Run key | Indicates an attempt to establish persistence |
 | Listener configuration | Reference to the `Debug` registry path and port `9003` | Supports the persistence and remote communication findings |
-| External network indicator | `3.140.33.120` and associated EC2 hostname | Identifies suspicious external infrastructure |
+| External network indicator | `3.140.33.120` and associated EC2 hostname | Identifies infrastructure associated with suspicious activity |
 | HTTP request artefact | `GET /admin/get.php` | Provides an application-level communication indicator |
 | Endpoint identification | `192.168.0.104` and `Client2.BCS.local` | Correlates recovered network artefacts with CLIENT2 |
 
@@ -204,7 +206,7 @@ Memory analysis provided evidence that was not fully visible through the initial
 
 The process tree and command-line analysis exposed Windows processes, browser activity and security monitoring components, but did not directly reveal the malicious PowerShell command content.
 
-Raw memory string analysis uncovered a hidden encoded PowerShell command, registry persistence-related command content and network request artefacts associated with `3.140.33.120`.
+Raw memory string analysis uncovered a hidden encoded PowerShell command, registry persistence-related command content and network request artefacts associated with `3.140.33.120`. The registry Run-key reference is distinct from the `Updater` scheduled task creation command documented in the SIEM stage; the evidence does not establish whether either persistence mechanism was successfully configured.
 
 The recovered HTTP request to `/admin/get.php`, together with the AWS EC2 hostname and listener configuration references, provides additional evidence supporting the compromise investigation.
 
