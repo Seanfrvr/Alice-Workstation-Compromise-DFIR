@@ -47,6 +47,8 @@ The memory image was successfully parsed using Volatility 3. Recovered system in
 
 This established the operating system context and provided a reference point for interpreting process and network artefacts.
 
+![Memory image identification and evidence hashes](screenshots/01-memory-image-system-identification.png)
+
 ### 2. Process Analysis
 
 **Plugins:** `windows.pstree` and `windows.psscan`
@@ -72,6 +74,8 @@ The Firefox child processes were consistent with its multi-process architecture.
 
 No clearly malicious process name was identified in the reconstructed process tree. The absence of a visible PowerShell process in this output does not establish that PowerShell was never executed.
 
+![Volatility process tree](screenshots/02-memory%20process%20tree.png)
+
 ### 3. Command-Line Analysis
 
 **Plugin:** `windows.cmdline`
@@ -87,6 +91,14 @@ The output included:
 - FTK Imager executable path.
 
 No suspicious PowerShell command line was recovered from the structured command-line output.
+
+The filtered command-line review helped isolate relevant process entries from the larger output. The screenshots show the structured results and the subsequent filtered views used during review.
+
+![Structured process command-line analysis](screenshots/03-memory-command-line-analysis.png)
+
+![Filtered command-line output](screenshots/05-Command%20Line%20Analysis.png)
+
+![Additional process command-line artefacts](screenshots/06-command%20line%20analysis%20p2.png)
 
 Subsequent raw memory string analysis exposed PowerShell execution artefacts that were not apparent in the structured process command-line results. This demonstrated the importance of examining residual memory data rather than relying exclusively on reconstructed process information.
 
@@ -110,6 +122,8 @@ Most recovered connections did not include a resolved process ID or owner. The r
 
 The later recovered indicator `3.140.33.120` was not present in the established connections shown by `windows.netscan`.
 
+![Established network connections](screenshots/04-memory-network-connections.png)
+
 ### 5. Raw Memory String Analysis
 
 **Method:** Linux `strings` and `grep`
@@ -131,6 +145,8 @@ The command line contained a Base64-encoded payload.
 
 This provided evidence of concealed PowerShell command content that was not visible in the structured `windows.cmdline` output.
 
+![Recovered encoded PowerShell command](screenshots/07-Encoded%20PowerShell%20Payload.png)
+
 #### Persistence Mechanism
 
 Further memory strings exposed PowerShell command content referencing the registry path:
@@ -146,6 +162,8 @@ Additional recovered strings referenced:
 The recovered command content also referenced listener configuration associated with port `9003`.
 
 These artefacts indicate an attempt to configure registry-based persistence and retain listener configuration. The strings establish the presence of persistence-related command content in memory, but do not independently confirm the final state of the registry hive.
+
+![Registry persistence-related command strings](screenshots/08-Persistence%20Mechanism.png)
 
 #### Network Indicators and C2 Communication
 
@@ -166,6 +184,8 @@ The recovered HTTP request data included session cookie information and a browse
 The destination hostname follows an AWS EC2 hostname format. Together with the HTTP request path and listener-related configuration recovered elsewhere in memory, these artefacts provide evidence of suspicious external command-and-control-related activity.
 
 These indicators were recovered from residual memory strings rather than an established connection attributed to a process by `windows.netscan`.
+
+![Recovered external network and HTTP request indicators](screenshots/09-Network%20Indicators%20(C2%20Communication).png)
 
 ## Findings
 
@@ -198,45 +218,5 @@ These findings strengthen the existing PCAP and SIEM investigation by adding mem
 - Some network artefacts were recovered from raw memory strings and could not be directly attributed to a process through `windows.netscan`.
 - Registry persistence was identified through recovered command strings. Direct registry hive validation was not established by the screenshots documented here.
 - The encoded PowerShell payload was identified, but its complete decoded behaviour is not documented in this stage.
-
-## Evidence
-
-Screenshots are embedded below so the investigation evidence can be reviewed directly in this README.
-
-### 1. Memory Image Identification
-
-![Memory image identification and evidence hashes](screenshots/01-memory-image-system-identification.png)
-
-### 2. Process Tree
-
-![Volatility process tree](screenshots/02-memory%20process%20tree.png)
-
-### 3. Command-Line Analysis
-
-![Structured process command-line analysis](screenshots/03-memory-command-line-analysis.png)
-
-### 4. Network Connections
-
-![Established network connections](screenshots/04-memory-network-connections.png)
-
-### 5. Filtered Command-Line Output
-
-![Filtered command-line output](screenshots/05-Command%20Line%20Analysis.png)
-
-### 6. Additional Command-Line Artefacts
-
-![Additional process command-line artefacts](screenshots/06-command%20line%20analysis%20p2.png)
-
-### 7. Encoded PowerShell Payload
-
-![Recovered encoded PowerShell command](screenshots/07-Encoded%20PowerShell%20Payload.png)
-
-### 8. Persistence Mechanism
-
-![Registry persistence-related command strings](screenshots/08-Persistence%20Mechanism.png)
-
-### 9. Network Indicators and C2 Communication
-
-![Recovered external network and HTTP request indicators](screenshots/09-Network%20Indicators%20(C2%20Communication).png)
 
 Original memory and pagefile evidence were not committed to the repository.
