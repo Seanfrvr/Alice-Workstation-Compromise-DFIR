@@ -201,18 +201,42 @@ These findings strengthen the existing PCAP and SIEM investigation by adding mem
 
 ## Evidence
 
-Screenshots and supporting terminal output are stored in the [`screenshots`](screenshots/) directory.
+Screenshots are embedded below so the investigation evidence can be reviewed directly in this README.
 
-| Screenshot | Description |
-|---|---|
-| [01-memory-image-system-identification.png](screenshots/01-memory-image-system-identification.png) | Evidence hashes and operating system identification |
-| [02-memory process tree.png](screenshots/02-memory%20process%20tree.png) | Volatility process tree |
-| [03-memory-command-line-analysis.png](screenshots/03-memory-command-line-analysis.png) | Structured process command-line analysis |
-| [04-memory-network-connections.png](screenshots/04-memory-network-connections.png) | Established network connections |
-| [05-Command Line Analysis.png](screenshots/05-Command%20Line%20Analysis.png) | Filtered command-line output |
-| [06-command line analysis p2.png](screenshots/06-command%20line%20analysis%20p2.png) | Additional process command-line artefacts |
-| [07-Encoded PowerShell Payload.png](screenshots/07-Encoded%20PowerShell%20Payload.png) | Recovered encoded PowerShell command |
-| [08-Persistence Mechanism.png](screenshots/08-Persistence%20Mechanism.png) | Registry persistence-related command strings |
-| [09-Network Indicators (C2 Communication).png](screenshots/09-Network%20Indicators%20(C2%20Communication).png) | Recovered external network and HTTP request indicators |
+### 1. Memory Image Identification
+
+![Memory image identification and evidence hashes](screenshots/01-memory-image-system-identification.png)
+
+### 2. Process Tree
+
+![Volatility process tree](screenshots/02-memory%20process%20tree.png)
+
+### 3. Command-Line Analysis
+
+![Structured process command-line analysis](screenshots/03-memory-command-line-analysis.png)
+
+### 4. Network Connections
+
+![Established network connections](screenshots/04-memory-network-connections.png)
+
+### 5. Filtered Command-Line Output
+
+![Filtered command-line output](screenshots/05-Command%20Line%20Analysis.png)
+
+### 6. Additional Command-Line Artefacts
+
+![Additional process command-line artefacts](screenshots/06-command%20line%20analysis%20p2.png)
+
+### 7. Encoded PowerShell Payload
+
+![Recovered encoded PowerShell command](screenshots/07-Encoded%20PowerShell%20Payload.png)
+
+### 8. Persistence Mechanism
+
+![Registry persistence-related command strings](screenshots/08-Persistence%20Mechanism.png)
+
+### 9. Network Indicators and C2 Communication
+
+![Recovered external network and HTTP request indicators](screenshots/09-Network%20Indicators%20(C2%20Communication).png)
 
 Original memory and pagefile evidence were not committed to the repository.
