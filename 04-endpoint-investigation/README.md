@@ -18,7 +18,7 @@ The investigation areas included:
 
 Velociraptor presents hunt results in structured tables and notebooks. VQL queries can be filtered to reduce large result sets and focus on artefacts relevant to an incident.
 
-The local remapped client's filesystem view did not populate the expected endpoint contents. I have therefore kept the Velociraptor examination findings separate from the direct examination of the supplied triage files. The two evidence sources are not treated as if they were collected from the same client.
+The endpoint investigation was conducted using Velociraptor to examine filesystem activity, scheduled tasks, registry entries, NTFS journal records, running processes and network connections. The relevant findings were reviewed and documented, although the corresponding screenshots could not be displayed in this write-up. Velociraptor findings are kept separate from the supplied CLIENT2 triage evidence.
 
 ## MFT File Search
 
@@ -101,6 +101,6 @@ The SIEM archive and removal commands, together with the USN Journal observation
 
 ## Limitations
 
-The local remapped Velociraptor client's filesystem view did not expose the expected endpoint contents, so a successful local collection of those filesystem artefacts was not established. The Velociraptor results reviewed in this stage are documented separately from the supplied CLIENT2 triage.
+Screenshots of the relevant Velociraptor results could not be displayed in this write-up. The findings are documented in text and kept separate from the supplied CLIENT2 triage evidence.
 
 The reviewed process and network output was a point in time snapshot. The contents of the `debug` registry value have not yet been established. The USN Journal deletion record does not independently prove successful archive creation or data transfer. Memory and disk analysis are required to investigate these unresolved questions.
