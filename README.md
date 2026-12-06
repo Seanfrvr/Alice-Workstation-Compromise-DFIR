@@ -67,10 +67,10 @@ Evidence is examined using working copies where possible. Original supplied mate
 | [Evidence collection](05-evidence-collection/) | Evidence handling, collection methods and integrity | Complete |
 | [Memory forensics](06-memory-forensics/) | Memory image and pagefile analysis | Complete |
 | [Disk forensics](07-disk-forensics/) | Filesystem and disk artefact analysis | Complete |
-| [Timeline analysis](08-timeline-analysis/) | Correlation and event reconstruction | In progress |
-| [Final report](09-final-report/) | Findings, impact and conclusions | Not started |
+| [Timeline analysis](08-timeline-analysis/) | Correlation and event reconstruction | Complete |
+| [Final report](09-final-report/) | Findings, impact and conclusions | Complete |
 
-Stages are marked complete once the corresponding examination has been performed and its findings and limitations documented. Timeline analysis is now underway; the final report will follow after the evidence has been correlated.
+All investigation stages have been documented. Timeline reconstruction was completed using manual correlation after Timesketch indexing did not complete successfully. The final report consolidates the findings and limitations from the investigation.
 
 ## Tools
 
@@ -80,7 +80,7 @@ Tools are documented in the relevant investigation stages alongside their purpos
 
 Each stage records the evidence examined, investigative method, relevant observations, findings and limitations. Screenshots are included where they add value, but conclusions are based on the underlying evidence rather than the presence of screenshots.
 
-The final report will distinguish confirmed findings from assumptions and unresolved questions. Conclusions will be supported by evidence collected and examined during the case.
+The final report distinguishes confirmed findings from assumptions and unresolved questions. Conclusions are supported by evidence collected and examined during the case. The report does not claim successful data exfiltration where the available evidence does not establish it.
 
 ## Disclaimer
 
