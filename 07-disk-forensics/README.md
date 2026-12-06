@@ -2,9 +2,9 @@
 
 ## Objective
 
-Examine the supplied Windows triage collection for system identity, user activity, suspicious downloads, filesystem metadata and persistence artefacts relevant to the compromise of CLIENT2.
+Examine the supplied Windows triage collection for system identification, user activity, suspicious downloads, filesystem metadata and persistence artefacts relevant to the compromise of CLIENT2.
 
-Analysis was performed in Kali Linux using working copies of the supplied evidence. Original evidence was kept separate. Only sanitised screenshots and investigation findings are included in this repository.
+Analysis was performed in Kali Linux using working copies of the supplied evidence. Original evidence was kept separate. Only screenshots and investigation findings are included in this repository.
 
 ## Environment
 
@@ -45,9 +45,9 @@ The SYSTEM hive network configuration identified 192.168.0.104 as the workstatio
 
 ## 2. User activity and execution
 
-UserAssist and Background Activity Moderator (BAM) artefacts were reviewed as part of the examination of application execution and user activity.
+UserAssist and Background Activity Moderator (BAM) artefacts were reviewed to examine application execution and user activity.
 
-The recovered UserAssist and BAM output was retained as supporting evidence. These artefacts provide execution-related context, but should be interpreted alongside process creation telemetry and other independent evidence rather than treated as standalone proof of malicious execution.
+The recovered UserAssist and BAM output was retained as supporting evidence. These artefacts provide execution-related context, but should be interpreted alongside process-creation telemetry and other independent evidence rather than treated as standalone proof of malicious execution.
 
 ![UserAssist execution artefacts](screenshots/05-userassist-execution.png)
 
@@ -65,9 +65,9 @@ ShellBags artefacts recorded navigation to the network share:
 
 The share navigation was recorded at approximately 22:43:57 UTC on 30 August 2024. The artefacts included the `projects`, `admin` and `accounting` folders.
 
-ShellBags also recorded Alice's Downloads folder activity around 22:56:22 UTC. This is close to the SIEM file creation event for the suspicious HTA.
+ShellBags also recorded activity involving Alice's Downloads folder at approximately 22:56:22 UTC. This is close in time to the SIEM file-creation event for the suspicious HTA.
 
-ShellBags records support folder navigation. They do not prove that files were copied from the share or exfiltrated.
+ShellBags records support folder-navigation activity. They do not establish that files were copied from the share or exfiltrated.
 
 ![ShellBags folder navigation evidence](screenshots/08-shellbag%20activity.png)
 
@@ -94,13 +94,13 @@ The downloaded file's Zone.Identifier stream contained:
 
 ZoneId 3 identifies the Internet security zone. The stream preserves download-origin information associated with the file.
 
-![Zone.Identifier download origin](screenshots/10-zone-identifier-download-origin.png)
+![Zone.Identifier download-origin information](screenshots/10-zone-identifier-download-origin.png)
 
 ![Firefox history showing the suspicious download](screenshots/11-zone-identifier-firefox-history.png)
 
 ### SIEM correlation
 
-The browser and filesystem evidence aligns with the SIEM records:
+The browser and filesystem evidence aligns with the following SIEM records:
 
 | Evidence | Time (UTC) | Observation |
 |---|---|---|
@@ -111,7 +111,7 @@ The browser and filesystem evidence aligns with the SIEM records:
 
 The MFT was parsed with Plaso's MFT parser. The resulting timeline contained approximately 1.36 million events and was exported to CSV for review in a Linux graphical timeline viewer.
 
-Four events were returned when reviewing the suspicious filename. One event was recorded at 22:56:20 UTC. A related event at 22:56:21 UTC referenced:
+Four events were returned when searching for the suspicious filename. One event was recorded at 22:56:20 UTC. A related event at 22:56:21 UTC referenced:
 
 - `\Users\alice\Downloads\update.exe.hta`
 - `\Users\alice\Downloads\update.exe.hta:Zone.Identifier`
@@ -134,7 +134,7 @@ RegRipper was used to examine Alice's `NTUSER.DAT`. The following autorun value 
 | Value name | `Updater` |
 | Key LastWrite | 30 August 2024, 22:59:43 UTC |
 
-The value launches Windows PowerShell with a hidden window and retrieves an encoded value named `Debug` from Alice's `HKCU\Software\Microsoft\Windows\CurrentVersion` registry path before passing it to PowerShell for execution.
+The Run value invokes Windows PowerShell. Its command retrieves a value named `Debug` from Alice's `HKCU\Software\Microsoft\Windows\CurrentVersion` registry path, then launches a second PowerShell process with a hidden window and passes the retrieved value as an encoded command.
 
 This is evidence of a configured per-user autorun mechanism. The Run-key entry alone does not establish that the referenced payload executed successfully.
 
@@ -163,9 +163,9 @@ The Registry Run value and scheduled task are separate persistence mechanisms. T
 
 ## 6. USN Journal and archive staging
 
-A filename search of the supplied triage collection did not locate a USN Journal file. USN Journal analysis could therefore not be completed from the available collection.
+A filename search of the supplied triage collection returned no matching USN Journal file. USN Journal analysis could therefore not be completed using the available collection.
 
-SIEM command-line evidence references `C:\temp\1.zip` during archive staging activity. This disk-forensics pass did not independently establish whether the archive was successfully created, deleted or exfiltrated.
+SIEM command-line evidence references `C:\temp\1.zip` during archive-staging activity. This disk-forensics examination did not independently establish whether the archive was successfully created, deleted or exfiltrated.
 
 ## Findings
 
@@ -195,4 +195,4 @@ The available disk artefacts do not independently prove successful data exfiltra
 - The USN Journal was not located by filename search in the supplied triage collection. This is recorded as unavailable for this examination, not as proof that no USN records ever existed.
 - MFT timestamps describe filesystem metadata and do not independently prove program execution.
 - UserAssist and BAM records require correlation with other execution evidence.
-- The final incident sequence will be developed in the timeline analysis stage by correlating disk, endpoint, SIEM, memory and network timestamps.
+- The final incident sequence will be developed in the timeline-analysis stage by correlating disk, endpoint, SIEM, memory and network timestamps.
