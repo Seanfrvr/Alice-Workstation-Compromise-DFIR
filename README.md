@@ -63,14 +63,14 @@ Evidence is examined using working copies where possible. Original supplied mate
 | [Environment setup](01-environment-setup/) | DFIR workstation and case workspace | Complete |
 | [PCAP analysis](02-pcap-analysis/) | Network traffic and suspicious communications | Complete |
 | [SIEM investigation](03-siem-investigation/) | Splunk events and host activity | Complete |
-| [Endpoint investigation](04-endpoint-investigation/) | Windows endpoint artefacts and execution activity | In progress |
+| [Endpoint investigation](04-endpoint-investigation/) | Windows endpoint artefacts and execution activity | Complete |
 | [Evidence collection](05-evidence-collection/) | Evidence handling, collection methods and integrity | Complete |
-| [Memory forensics](06-memory-forensics/) | Memory image and pagefile analysis | Not started |
-| [Disk forensics](07-disk-forensics/) | Filesystem and disk artefact analysis | Not started |
-| [Timeline analysis](08-timeline-analysis/) | Correlation and event reconstruction | Not started |
+| [Memory forensics](06-memory-forensics/) | Memory image and pagefile analysis | Complete |
+| [Disk forensics](07-disk-forensics/) | Filesystem and disk artefact analysis | Complete |
+| [Timeline analysis](08-timeline-analysis/) | Correlation and event reconstruction | In progress |
 | [Final report](09-final-report/) | Findings, impact and conclusions | Not started |
 
-Stages are updated as work is completed. A technique discussed during the investigation is not treated as a completed action unless it was actually performed and its result assessed.
+Stages are marked complete once the corresponding examination has been performed and its findings and limitations documented. Timeline analysis is now underway; the final report will follow after the evidence has been correlated.
 
 ## Tools
 
