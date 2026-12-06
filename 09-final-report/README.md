@@ -14,6 +14,12 @@ The combined evidence supports that CLIENT2 was exposed to and executed suspicio
 
 The instructor's scenario reveal describes a broader sequence involving two PowerShell agents, privilege escalation, reconnaissance, process injection attempts and archive upload. These details are used as investigative context, but are not treated as proven unless supported by the evidence examined in this case.
 
+## Incident Attack Chain
+
+The diagram below provides a visual overview of the investigated activity. It distinguishes evidence supported by the supplied artefacts from activity described only in the scenario reveal.
+
+![Alice Workstation Attack Chain](Alice%20Workstation%20Attack%20Chain.png)
+
 ## 2. Incident Overview
 
 | Field | Value |
