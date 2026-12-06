@@ -2,7 +2,9 @@
 
 ## Objective
 
-Examine the supplied Windows triage collection for filesystem activity, user activity, downloaded files and persistence artefacts relevant to the compromise of CLIENT2.
+Examine the supplied Windows triage collection for system identity, user activity, suspicious downloads, filesystem metadata and persistence artefacts relevant to the compromise of CLIENT2.
+
+Analysis was performed in Kali Linux using working copies of the supplied evidence. Original evidence was kept separate. Only sanitised screenshots and investigation findings are included in this repository.
 
 ## Environment
 
@@ -20,23 +22,42 @@ All timestamps below are reported in UTC unless otherwise stated.
 
 | Tool | Purpose |
 |---|---|
-| RegRipper | Parse Windows Registry hives and scheduled task artefacts |
+| RegRipper | Parse Windows Registry hives |
 | Plaso | Parse NTFS MFT metadata and produce timeline events |
-| Linux forensic timeline viewer | Review exported Plaso CSV events in a graphical interface |
+| Linux forensic timeline viewer | Review exported Plaso CSV events |
 | SQLite | Examine Firefox browser history |
-| ShellBags parser | Review folder navigation artefacts |
+| ShellBags artefact parser | Review folder navigation |
+| Registry artefact review | Examine UserAssist, BAM and autorun information |
 
-Analysis was performed in Kali Linux using working copies of the supplied triage evidence. Original evidence was kept separate.
-
-## Findings
-
-### 1. System identification
+## 1. System identification
 
 Registry analysis identified the workstation as Windows Server 2019 Datacenter Evaluation, version 1809, build 17763. The computer name was CLIENT2.
 
 The SYSTEM hive network configuration identified 192.168.0.104 as the workstation IP address. This is consistent with the address observed in the network and SIEM evidence.
 
-### 2. User activity and folder navigation
+![Windows operating system identification](screenshots/01-windows-os-identification.png)
+
+![Hostname identification](screenshots/02-hostname-identification.png)
+
+![Network configuration](screenshots/03-network-configuration.png)
+
+![Additional system identification evidence](screenshots/04-System%20identification.png)
+
+## 2. User activity and execution
+
+UserAssist and Background Activity Moderator (BAM) artefacts were reviewed as part of the examination of application execution and user activity.
+
+The recovered UserAssist and BAM output was retained as supporting evidence. These artefacts provide execution-related context, but should be interpreted alongside process creation telemetry and other independent evidence rather than treated as standalone proof of malicious execution.
+
+![UserAssist execution artefacts](screenshots/05-userassist-execution.png)
+
+![Additional UserAssist execution output](screenshots/05-user%20assist%20execution%20pt2.png)
+
+![BAM execution evidence](screenshots/06-bam-execution-evidence.png)
+
+![BAM findings recorded during analysis](screenshots/07-bam%20execution%20evidence%20notepad%20.png)
+
+## 3. Folder navigation and user activity
 
 ShellBags artefacts recorded navigation to the network share:
 
@@ -48,7 +69,13 @@ ShellBags also recorded Alice's Downloads folder activity around 22:56:22 UTC. T
 
 ShellBags records support folder navigation. They do not prove that files were copied from the share or exfiltrated.
 
-### 3. Suspicious download and file metadata
+![ShellBags folder navigation evidence](screenshots/08-shellbag%20activity.png)
+
+![Additional ShellBags folder activity](screenshots/09-shellbag%20folder%20activity%20.png)
+
+## 4. Suspicious download and file metadata
+
+### Firefox history
 
 Firefox history contained the following visits:
 
@@ -57,24 +84,47 @@ Firefox history contained the following visits:
 | 22:55:41 | `http://w1ndowsupdate.com:8000/` | Directory listing for / |
 | 22:56:20 | `http://w1ndowsupdate.com:8000/update.exe.hta` | update.exe.hta |
 
-The browser history aligns with the SIEM evidence:
+### Zone.Identifier
+
+The downloaded file's Zone.Identifier stream contained:
+
+- ZoneId: `3`
+- Referrer: `http://w1ndowsupdate.com:8000/`
+- Host URL: `http://w1ndowsupdate.com:8000/update.exe.hta`
+
+ZoneId 3 identifies the Internet security zone. The stream preserves download-origin information associated with the file.
+
+![Zone.Identifier download origin](screenshots/10-zone-identifier-download-origin.png)
+
+![Firefox history showing the suspicious download](screenshots/11-zone-identifier-firefox-history.png)
+
+### SIEM correlation
+
+The browser and filesystem evidence aligns with the SIEM records:
 
 | Evidence | Time (UTC) | Observation |
 |---|---|---|
 | Sysmon Event ID 11 | 22:56:20.324 | Firefox created `C:\Users\alice\Downloads\update.exe.hta` |
 | Sysmon Event ID 15 | 22:56:21.319 | Firefox created the file's `Zone.Identifier` stream |
-| Zone.Identifier | 22:56:21.319 | ZoneId 3, with referrer `http://w1ndowsupdate.com:8000/` and host URL `http://w1ndowsupdate.com:8000/update.exe.hta` |
 
-The MFT was parsed with Plaso's MFT parser. The resulting timeline contained approximately 1.36 million events. Four events were returned when reviewing the suspicious filename. One event was recorded at 22:56:20 UTC. A related event at 22:56:21 UTC referenced the paths:
+### MFT timeline
+
+The MFT was parsed with Plaso's MFT parser. The resulting timeline contained approximately 1.36 million events and was exported to CSV for review in a Linux graphical timeline viewer.
+
+Four events were returned when reviewing the suspicious filename. One event was recorded at 22:56:20 UTC. A related event at 22:56:21 UTC referenced:
 
 - `\Users\alice\Downloads\update.exe.hta`
 - `\Users\alice\Downloads\update.exe.hta:Zone.Identifier`
 
-The related MFT event referenced the `$STANDARD_INFORMATION` attribute and file reference `111228-4`. Its MACB value was `MAC.`, and the record was marked allocated.
+The related event referenced the `$STANDARD_INFORMATION` attribute and file reference `111228-4`. Its MACB value was `MAC.`, and the record was marked allocated.
 
-The MFT, browser history, Zone.Identifier and Sysmon records provide consistent evidence that the suspicious HTA was downloaded to Alice's Downloads directory.
+The MFT, browser history, Zone.Identifier and Sysmon records provide consistent evidence that the suspicious HTA was downloaded to Alice's Downloads directory. MFT timestamp metadata alone does not prove execution.
 
-### 4. Registry Run-key persistence
+![MFT timeline results for the suspicious download](screenshots/12-mft-download-timeline.png)
+
+## 5. Persistence
+
+### Registry Run key
 
 RegRipper was used to examine Alice's `NTUSER.DAT`. The following autorun value was present:
 
@@ -88,11 +138,11 @@ The value launches Windows PowerShell with a hidden window and retrieves an enco
 
 This is evidence of a configured per-user autorun mechanism. The Run-key entry alone does not establish that the referenced payload executed successfully.
 
-### 5. Scheduled task persistence
+![RegRipper output showing the Updater Registry Run value](screenshots/13registry%20run%20updater.png)
+
+### Scheduled task
 
 The task file `Windows\System32\Tasks\Updater` was examined.
-
-The XML identifies:
 
 | Field | Value |
 |---|---|
@@ -107,24 +157,42 @@ The task action reads a value named `debug` from `HKLM:\Software\Microsoft\Netwo
 
 TaskCache recorded the Updater task registration at 23:01:14 UTC. SIEM process evidence also recorded a `schtasks.exe` task-creation command during the incident.
 
-The task XML establishes the configured persistence behaviour. It does not, by itself, prove that the task triggered or that the payload completed execution. The task XML time fields and TaskCache registration time also require careful timezone interpretation during final timeline reconstruction.
+The task XML establishes the configured persistence behaviour. It does not, by itself, prove that the task triggered or that the payload completed execution. The task XML time fields and TaskCache registration time require careful timezone interpretation during final timeline reconstruction.
 
-### 6. USN Journal and archive staging
+The Registry Run value and scheduled task are separate persistence mechanisms. Their shared `Updater` name does not, by itself, establish that they were created by the same execution chain.
+
+## 6. USN Journal and archive staging
 
 A filename search of the supplied triage collection did not locate a USN Journal file. USN Journal analysis could therefore not be completed from the available collection.
 
 SIEM command-line evidence references `C:\temp\1.zip` during archive staging activity. This disk-forensics pass did not independently establish whether the archive was successfully created, deleted or exfiltrated.
 
+## Findings
+
+| Finding | Supporting artefacts | Assessment |
+|---|---|---|
+| CLIENT2 system identity | SOFTWARE and SYSTEM registry hives | Hostname, OS and IP identified |
+| User folder navigation | ShellBags | Navigation to the backup share and Downloads folder recorded |
+| Suspicious HTA download | Firefox history, Zone.Identifier, Sysmon and MFT | Corroborated download and file creation |
+| Execution-related activity | UserAssist and BAM | Supporting execution context; interpret with other telemetry |
+| Registry persistence | Alice's NTUSER.DAT Run key | Per-user `Updater` autorun configured |
+| Scheduled task persistence | Updater task XML, TaskCache and SIEM | Logon-triggered task configured to run hidden PowerShell |
+| Archive staging | SIEM command-line evidence for `1.zip` | Staging reference identified; deletion and transfer not independently confirmed |
+| USN Journal | Filename search of supplied triage | Not located; journal analysis unavailable |
+
 ## Assessment
 
 The disk artefacts corroborate the suspicious HTA download and identify two configured persistence mechanisms associated with the incident: Alice's Registry Run value and the `Updater` scheduled task.
 
-The evidence supports compromise-related activity on CLIENT2. However, the available disk artefacts do not independently prove successful data exfiltration. The USN Journal was not located, and the presence of the `1.zip` path in SIEM command-line evidence is not proof that the archive was transferred.
+The ShellBags, UserAssist and BAM artefacts provide additional context for user activity and execution. These records should be correlated with endpoint telemetry and the wider incident timeline.
+
+The available disk artefacts do not independently prove successful data exfiltration. The USN Journal was not located, and the presence of the `1.zip` path in SIEM command-line evidence is not proof that the archive was transferred.
 
 ## Evidence handling and limitations
 
-Original triage files and other supplied case evidence are not included in this repository. Only sanitised screenshots, methodology and relevant findings should be published.
-
-The USN Journal was not located by filename search in the supplied triage collection. This is recorded as unavailable for this examination, not as proof that no USN records ever existed.
-
-The final incident sequence will be developed in the timeline analysis stage by correlating disk, endpoint, SIEM, memory and network timestamps.
+- Original triage files and other supplied case evidence are not included in this repository.
+- Only screenshots, methodology and relevant findings are published.
+- The USN Journal was not located by filename search in the supplied triage collection. This is recorded as unavailable for this examination, not as proof that no USN records ever existed.
+- MFT timestamps describe filesystem metadata and do not independently prove program execution.
+- UserAssist and BAM records require correlation with other execution evidence.
+- The final incident sequence will be developed in the timeline analysis stage by correlating disk, endpoint, SIEM, memory and network timestamps.
